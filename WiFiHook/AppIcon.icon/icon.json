@@ -1,0 +1,27 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:0.34902,0.47059,0.60784,1.00000",
+      "srgb:0.14902,0.24314,0.35294,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "WiFi.svg",
+          "name" : "Wi-Fi"
+        },
+        {
+          "image-name" : "Bolt.svg",
+          "name" : "Bolt"
+        }
+      ]
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}
