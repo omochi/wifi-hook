@@ -9,17 +9,21 @@ applications_dir="${WIFI_HOOK_APPLICATIONS_DIR:-$HOME/Applications}"
 destination="$applications_dir/$app_name"
 legacy_destination="$applications_dir/WiFiHook.app"
 
-# Build before touching an existing installation.
+check_not_running() {
+    for executable in "$destination/Contents/MacOS/Wi-Fi Hook" "$legacy_destination/Contents/MacOS/WiFiHook"; do
+        if pgrep -f "^$executable$" >/dev/null; then
+            echo "Wi-Fi Hook is running. Quit it before installing an update." >&2
+            exit 1
+        fi
+    done
+}
+
+check_not_running
+# Build before touching an existing installation, then check again in case it was launched meanwhile.
 xcodebuild -project "$project_dir/WiFiHook.xcodeproj" -scheme WiFiHook \
     -configuration Debug -derivedDataPath "$build_dir" build
 codesign --verify --deep --strict "$source_app"
-
-for executable in "$destination/Contents/MacOS/Wi-Fi Hook" "$legacy_destination/Contents/MacOS/WiFiHook"; do
-    if pgrep -f "^$executable$" >/dev/null; then
-        echo "Wi-Fi Hook is running. Quit it before installing an update." >&2
-        exit 1
-    fi
-done
+check_not_running
 
 previous_path=""
 for candidate in "$destination" "$legacy_destination"; do
