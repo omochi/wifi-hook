@@ -55,6 +55,8 @@ cleanup() {
 trap cleanup EXIT
 ditto "$source_app" "$staging/$app_name"
 codesign --verify --deep --strict "$staging/$app_name"
+# ditto preserves the build's timestamp; mark the installed bundle as updated.
+touch -m "$staging/$app_name"
 if [ -n "$previous_path" ]; then
     mv "$previous_path" "$staging/previous.app"
 fi
